@@ -4,6 +4,7 @@ import { Menu, Moon, Search, Sun, X } from 'lucide-react'
 import Sidebar from './Sidebar'
 import SearchDialog from './SearchDialog'
 import Logo from './Logo'
+import GitHubStar from './GitHubStar'
 import { toggleTheme, useTheme } from '../lib/store'
 
 export default function Layout() {
@@ -85,6 +86,7 @@ export default function Layout() {
               My library
             </Link>
           </nav>
+          <GitHubStar />
           <button
             onClick={toggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
