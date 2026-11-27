@@ -102,6 +102,12 @@ function Markdown({ source, id }: { source: string; id: string }) {
                 <table>{children}</table>
               </div>
             ),
+            img: ({ src, ...props }) => (
+              <img
+                {...props}
+                src={typeof src === 'string' && src.startsWith('/') ? import.meta.env.BASE_URL + src.slice(1) : src}
+              />
+            ),
             a: ({ href = '', children }) =>
               href.startsWith('/') ? (
                 <Link to={href}>{children}</Link>
